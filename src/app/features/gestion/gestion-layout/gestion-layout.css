@@ -1,0 +1,52 @@
+.gestion-layout {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.gestion-header {
+  padding: 25px 30px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gestion-header h1 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 28px;
+}
+
+.gestion-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+.gestion-nav {
+  display: flex;
+  gap: 5px;
+  padding: 0 30px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gestion-nav a {
+  padding: 15px 20px;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: 0.2s;
+}
+
+.gestion-nav a:hover {
+  color: #2563eb;
+  background: #f8fafc;
+}
+
+.gestion-nav a.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+.gestion-content {
+  min-height: calc(100vh - 150px);
+}

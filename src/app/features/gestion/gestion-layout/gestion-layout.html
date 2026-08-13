@@ -1,0 +1,44 @@
+<div class="gestion-layout">
+
+  <div class="gestion-header">
+
+    <div>
+      <h1>Gestión Académica</h1>
+
+      <p>
+        Administración de usuarios y cursos
+      </p>
+    </div>
+
+  </div>
+
+
+  <nav class="gestion-nav">
+
+    <a
+      routerLink="/gestion/usuarios"
+      routerLinkActive="active">
+
+      👥 Usuarios
+
+    </a>
+
+
+    <a
+      routerLink="/gestion/cursos"
+      routerLinkActive="active">
+
+      📚 Cursos
+
+    </a>
+
+  </nav>
+
+
+  <main class="gestion-content">
+
+    <router-outlet />
+
+  </main>
+
+</div>

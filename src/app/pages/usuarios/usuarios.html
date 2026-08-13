@@ -1,0 +1,343 @@
+<div class="usuarios-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Gestión de Usuarios</h1>
+
+      <p>
+        Administración de usuarios del sistema académico
+      </p>
+    </div>
+
+    <button
+      class="btn-primary"
+      type="button"
+      (click)="abrirNuevoUsuario()">
+
+      + Nuevo usuario
+
+    </button>
+
+  </div>
+
+
+  @if (mensaje) {
+
+    <div class="success-message">
+      {{ mensaje }}
+    </div>
+
+  }
+
+
+  @if (error) {
+
+    <div class="error-message">
+      {{ error }}
+    </div>
+
+  }
+
+
+  @if (mostrarFormulario) {
+
+    <div class="form-card">
+
+      <div class="form-header">
+
+        <div>
+
+          <h2>
+            {{ modoEdicion ? 'Editar usuario' : 'Nuevo usuario' }}
+          </h2>
+
+          <p>
+            {{
+              modoEdicion
+                ? 'Actualiza los datos del usuario.'
+                : 'Ingresa los datos del nuevo usuario.'
+            }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          (click)="cerrarFormulario()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <form
+        #usuarioForm="ngForm"
+        (ngSubmit)="guardarUsuario()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="username">
+              Nombre de usuario
+            </label>
+
+            <input
+              id="username"
+              name="username"
+              type="text"
+              [(ngModel)]="formulario.username"
+              placeholder="Ej. juan.perez"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="email">
+              Correo electrónico
+            </label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              [(ngModel)]="formulario.email"
+              placeholder="usuario@instituto.edu.pe"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="firstName">
+              Nombres
+            </label>
+
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              [(ngModel)]="formulario.firstName"
+              placeholder="Nombres"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="lastName">
+              Apellidos
+            </label>
+
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              [(ngModel)]="formulario.lastName"
+              placeholder="Apellidos"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="role">
+              Rol
+            </label>
+
+            <select
+              id="role"
+              name="role"
+              [(ngModel)]="formulario.role">
+
+              <option value="ADMIN">
+                Administrador
+              </option>
+
+              <option value="PROFESOR">
+                Profesor
+              </option>
+
+              <option value="ESTUDIANTE">
+                Estudiante
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            (click)="cerrarFormulario()">
+
+            Cancelar
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="guardando || usuarioForm.invalid">
+
+            @if (guardando) {
+
+              Guardando...
+
+            } @else {
+
+              {{
+                modoEdicion
+                  ? 'Actualizar usuario'
+                  : 'Crear usuario'
+              }}
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+
+  @if (cargando) {
+
+    <div class="loading">
+      Cargando usuarios...
+    </div>
+
+  }
+
+
+  @if (!cargando) {
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Nombre completo</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (usuario of usuarios; track usuario.id) {
+
+            <tr>
+
+              <td>
+                {{ usuario.id }}
+              </td>
+
+              <td>
+                <strong>
+                  {{ usuario.username }}
+                </strong>
+              </td>
+
+              <td>
+                {{ usuario.firstName }}
+                {{ usuario.lastName }}
+              </td>
+
+              <td>
+                {{ usuario.email }}
+              </td>
+
+              <td>
+
+                <span
+                  class="role"
+                  [class.admin]="usuario.role === 'ADMIN'"
+                  [class.profesor]="usuario.role === 'PROFESOR'"
+                  [class.estudiante]="usuario.role === 'ESTUDIANTE'">
+
+                  {{ usuario.role | rol }}
+
+                </span>
+
+              </td>
+
+              <td class="actions">
+
+                <button
+                  class="btn-edit"
+                  type="button"
+                  (click)="abrirEditarUsuario(usuario)">
+
+                  Editar
+
+                </button>
+
+                <button
+                  class="btn-delete"
+                  type="button"
+                  (click)="eliminarUsuario(usuario.id)">
+
+                  Eliminar
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+          @if (usuarios.length === 0 && !cargando) {
+
+            <tr>
+
+              <td
+                colspan="6"
+                class="empty">
+
+                No hay usuarios registrados.
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</div>

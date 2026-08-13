@@ -1,0 +1,323 @@
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+      <div class="logo-icon">
+        🎓
+      </div>
+
+      <div class="logo-text">
+        <strong>SGA</strong>
+        <span>Gestión Académica</span>
+      </div>
+
+    </div>
+
+
+    <div class="user-card">
+
+      <div class="user-avatar">
+        {{ usuario?.firstName?.charAt(0) }}
+      </div>
+
+      <div class="user-info">
+
+        <strong>
+          {{ nombreCompleto }}
+        </strong>
+
+        <span>
+          {{ rolUsuario }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+      <span class="nav-title">
+        MENÚ PRINCIPAL
+      </span>
+
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+
+        <span class="nav-icon">
+          🏠
+        </span>
+
+        <span>
+          Dashboard
+        </span>
+
+      </a>
+
+
+      <span class="nav-title">
+        GESTIÓN
+      </span>
+
+
+      <a
+        routerLink="/gestion/usuarios"
+        routerLinkActive="active">
+
+        <span class="nav-icon">
+          👥
+        </span>
+
+        <span>
+          Usuarios
+        </span>
+
+      </a>
+
+
+      <a
+        routerLink="/gestion/cursos"
+        routerLinkActive="active">
+
+        <span class="nav-icon">
+          📚
+        </span>
+
+        <span>
+          Cursos
+        </span>
+
+      </a>
+
+
+      @if (usuario?.id === 1) {
+
+        <span class="nav-title">
+          ADMINISTRACIÓN
+        </span>
+
+
+        <a
+          routerLink="/reportes"
+          routerLinkActive="active">
+
+          <span class="nav-icon">
+            📊
+          </span>
+
+          <span>
+            Reportes
+          </span>
+
+        </a>
+
+      }
+
+    </nav>
+
+
+    <div class="sidebar-footer">
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="logout()">
+
+        <span>
+          🚪
+        </span>
+
+        Cerrar sesión
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+
+        <span class="topbar-title">
+          Portal Académico
+        </span>
+
+        <span class="topbar-subtitle">
+          Sistema de Gestión Académica
+        </span>
+
+      </div>
+
+
+      <div class="topbar-user">
+
+        <div class="topbar-avatar">
+          {{ usuario?.firstName?.charAt(0) }}
+        </div>
+
+        <div>
+
+          <strong>
+            {{ usuario?.firstName }}
+          </strong>
+
+          <span>
+            {{ rolUsuario }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <section class="content">
+
+      <div class="welcome">
+
+        <div>
+
+          <span class="welcome-label">
+            Bienvenido de nuevo
+          </span>
+
+          <h1>
+            Hola, {{ usuario?.firstName }} 👋
+          </h1>
+
+          <p>
+            Desde este panel puedes administrar
+            los recursos del sistema académico.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="quick-actions">
+
+        <a
+          routerLink="/gestion/usuarios"
+          class="quick-card">
+
+          <div class="quick-icon">
+            👥
+          </div>
+
+          <div>
+
+            <h3>
+              Usuarios
+            </h3>
+
+            <p>
+              Gestionar usuarios del sistema
+            </p>
+
+          </div>
+
+          <span class="arrow">
+            →
+          </span>
+
+        </a>
+
+
+        <a
+          routerLink="/gestion/cursos"
+          class="quick-card">
+
+          <div class="quick-icon">
+            📚
+          </div>
+
+          <div>
+
+            <h3>
+              Cursos
+            </h3>
+
+            <p>
+              Administrar cursos académicos
+            </p>
+
+          </div>
+
+          <span class="arrow">
+            →
+          </span>
+
+        </a>
+
+
+        @if (usuario?.id === 1) {
+
+          <a
+            routerLink="/reportes"
+            class="quick-card">
+
+            <div class="quick-icon">
+              📊
+            </div>
+
+            <div>
+
+              <h3>
+                Reportes
+              </h3>
+
+              <p>
+                Consultar indicadores del sistema
+              </p>
+
+            </div>
+
+            <span class="arrow">
+              →
+            </span>
+
+          </a>
+
+        }
+
+      </div>
+
+
+      <div class="info-card">
+
+        <div class="info-icon">
+          🔐
+        </div>
+
+        <div>
+
+          <h2>
+            Sesión segura
+          </h2>
+
+          <p>
+            Tu sesión está protegida mediante
+            autenticación con token JWT y guards
+            de Angular.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,326 @@
+<div class="cursos-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Gestión de Cursos</h1>
+
+      <p>
+        Administración del catálogo académico
+      </p>
+    </div>
+
+    <button
+      class="btn-primary"
+      type="button"
+      (click)="abrirNuevoCurso()">
+
+      + Nuevo curso
+
+    </button>
+
+  </div>
+
+
+  @if (mensaje) {
+
+    <div class="success-message">
+      {{ mensaje }}
+    </div>
+
+  }
+
+
+  @if (error) {
+
+    <div class="error-message">
+      {{ error }}
+    </div>
+
+  }
+
+
+  @if (mostrarFormulario) {
+
+    <div class="form-card">
+
+      <div class="form-header">
+
+        <div>
+
+          <h2>
+            {{ modoEdicion ? 'Editar curso' : 'Nuevo curso' }}
+          </h2>
+
+          <p>
+            {{
+              modoEdicion
+                ? 'Actualiza la información del curso.'
+                : 'Ingresa los datos del nuevo curso.'
+            }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          (click)="cerrarFormulario()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <form
+        #cursoForm="ngForm"
+        (ngSubmit)="guardarCurso()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="title">
+              Nombre del curso
+            </label>
+
+            <input
+              id="title"
+              name="title"
+              type="text"
+              [(ngModel)]="formulario.title"
+              placeholder="Ej. Desarrollo de Interfaces"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="category">
+              Categoría
+            </label>
+
+            <input
+              id="category"
+              name="category"
+              type="text"
+              [(ngModel)]="formulario.category"
+              placeholder="Ej. Desarrollo Web"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label for="description">
+              Descripción
+            </label>
+
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="formulario.description"
+              placeholder="Describe el curso..."
+              rows="4"
+              required>
+            </textarea>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="difficulty">
+              Dificultad
+            </label>
+
+            <select
+              id="difficulty"
+              name="difficulty"
+              [(ngModel)]="formulario.difficulty">
+
+              <option value="Básico">
+                Básico
+              </option>
+
+              <option value="Intermedio">
+                Intermedio
+              </option>
+
+              <option value="Avanzado">
+                Avanzado
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            (click)="cerrarFormulario()">
+
+            Cancelar
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="guardando || cursoForm.invalid">
+
+            @if (guardando) {
+
+              Guardando...
+
+            } @else {
+
+              {{ modoEdicion ? 'Actualizar curso' : 'Crear curso' }}
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+
+  @if (cargando) {
+
+    <div class="loading">
+      Cargando cursos...
+    </div>
+
+  }
+
+
+  @if (!cargando) {
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+
+            <th>Curso</th>
+
+            <th>Descripción</th>
+
+            <th>Categoría</th>
+
+            <th>Dificultad</th>
+
+            <th>Acciones</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (curso of cursos; track curso.id) {
+
+            <tr>
+
+              <td>
+                {{ curso.id }}
+              </td>
+
+              <td>
+
+                <strong>
+                  {{ curso.title }}
+                </strong>
+
+              </td>
+
+              <td>
+                {{ curso.description }}
+              </td>
+
+              <td>
+                {{ curso.category }}
+              </td>
+
+              <td>
+
+                <span class="difficulty">
+                  {{ curso.difficulty }}
+                </span>
+
+              </td>
+
+              <td class="actions">
+
+                <button
+                  class="btn-edit"
+                  type="button"
+                  (click)="abrirEditarCurso(curso)">
+
+                  Editar
+
+                </button>
+
+
+                <button
+                  class="btn-delete"
+                  type="button"
+                  (click)="eliminarCurso(curso.id)">
+
+                  Eliminar
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          @if (cursos.length === 0 && !cargando) {
+
+            <tr>
+
+              <td
+                colspan="6"
+                class="empty">
+
+                No hay cursos registrados.
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</div>

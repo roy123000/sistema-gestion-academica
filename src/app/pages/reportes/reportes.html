@@ -1,0 +1,245 @@
+<div class="reportes-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>Reportes</h1>
+
+      <p>
+        Resumen general del sistema de gestión académica
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-refresh"
+      (click)="cargarReportes()">
+
+      ↻ Actualizar
+
+    </button>
+
+  </div>
+
+
+  @if (cargando) {
+
+    <div class="loading">
+
+      <div class="spinner"></div>
+
+      <p>
+        Cargando información...
+      </p>
+
+    </div>
+
+  }
+
+
+  @if (!cargando) {
+
+    <div class="cards-grid">
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          👥
+        </div>
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Total de usuarios
+          </span>
+
+          <strong class="stat-value">
+            {{ totalUsuarios }}
+          </strong>
+
+          <span class="stat-description">
+            Usuarios registrados
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          📚
+        </div>
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Total de cursos
+          </span>
+
+          <strong class="stat-value">
+            {{ totalCursos }}
+          </strong>
+
+          <span class="stat-description">
+            Cursos registrados
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          👨‍🎓
+        </div>
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Usuarios activos
+          </span>
+
+          <strong class="stat-value">
+            {{ usuariosActivos }}
+          </strong>
+
+          <span class="stat-description">
+            {{ obtenerPorcentajeUsuarios() }}% del total
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          🎓
+        </div>
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Cursos activos
+          </span>
+
+          <strong class="stat-value">
+            {{ cursosActivos }}
+          </strong>
+
+          <span class="stat-description">
+            {{ obtenerPorcentajeCursos() }}% del total
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="report-grid">
+
+      <div class="report-card">
+
+        <div class="report-header">
+
+          <h2>
+            Usuarios
+          </h2>
+
+          <span>
+            {{ obtenerPorcentajeUsuarios() }}%
+          </span>
+
+        </div>
+
+        <div class="progress-container">
+
+          <div
+            class="progress-bar users-progress"
+            [style.width.%]="obtenerPorcentajeUsuarios()">
+          </div>
+
+        </div>
+
+        <p>
+          Porcentaje estimado de usuarios activos
+          registrados en el sistema.
+        </p>
+
+      </div>
+
+
+      <div class="report-card">
+
+        <div class="report-header">
+
+          <h2>
+            Cursos
+          </h2>
+
+          <span>
+            {{ obtenerPorcentajeCursos() }}%
+          </span>
+
+        </div>
+
+        <div class="progress-container">
+
+          <div
+            class="progress-bar courses-progress"
+            [style.width.%]="obtenerPorcentajeCursos()">
+          </div>
+
+        </div>
+
+        <p>
+          Porcentaje estimado de cursos disponibles
+          actualmente.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+      <div class="summary-icon">
+        📊
+      </div>
+
+      <div>
+
+        <h2>
+          Resumen del sistema
+        </h2>
+
+        <p>
+          Actualmente el sistema cuenta con
+          <strong>{{ totalUsuarios }}</strong>
+          usuarios registrados y
+          <strong>{{ totalCursos }}</strong>
+          cursos disponibles.
+        </p>
+
+        <p>
+          Los datos son obtenidos mediante servicios
+          REST utilizando HttpClient de Angular.
+        </p>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
